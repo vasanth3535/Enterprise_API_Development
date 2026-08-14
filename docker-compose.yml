@@ -1,0 +1,35 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: enterprise_mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: enterprise_api
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    restart: unless-stopped
+
+
+  api:
+    build: .
+
+    container_name: enterprise_api
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - mysql
+
+    restart: unless-stopped
+
+
+volumes:
+  mysql_data:
